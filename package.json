@@ -1,0 +1,12 @@
+{
+  "name": "calcada",
+  "version": "0.1.0",
+  "description": "Portuguese pavement (calçada portuguesa) generator, stone by stone",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test --test-concurrency=1",
+    "render": "node scripts/render.mjs"
+  }
+}

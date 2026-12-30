@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calçada: calçada portuguesa, pedra por pedra</title>
+<meta name="description" content="Transforme um padrão, um texto ou uma imagem em calçada portuguesa, assentada pedra por pedra no navegador.">
+<meta name="theme-color" content="#173a8c">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="src/ui/style.css">
+</head>
+<body>
+<main class="stage" id="stage">
+  <div class="slab" id="slab">
+    <canvas id="settled"></canvas>
+    <canvas id="falling" role="img"></canvas>
+  </div>
+  <p class="status" id="status" role="status"></p>
+</main>
+
+<form class="plate" id="plate" aria-labelledby="title" autocomplete="off">
+  <header>
+    <h1 id="title">Calçada</h1>
+    <p data-t="intro"></p>
+  </header>
+
+  <fieldset>
+    <legend data-t="drawing"></legend>
+    <div class="patterns" id="patterns"></div>
+  </fieldset>
+
+  <div class="field">
+    <label for="text" data-t="text"></label>
+    <div class="row">
+      <input id="text" type="text" maxlength="24" data-ph="textHint">
+      <button type="button" id="pick" aria-describedby="image-note" data-t="pick"></button>
+      <button type="button" id="invert" data-t="invert" hidden></button>
+      <button type="button" id="drop-image" data-t="removeImage" hidden></button>
+    </div>
+    <input id="image" type="file" accept="image/*" hidden>
+    <small id="image-note" data-t="imageNote"></small>
+  </div>
+
+  <label class="field">
+    <span data-t="size"></span>
+    <input id="size" type="range" min="10" max="26" step="1">
+  </label>
+
+  <div class="pair">
+    <label class="field">
+      <span data-t="stone"></span>
+      <select id="palette"></select>
+    </label>
+    <label class="field">
+      <span data-t="format"></span>
+      <select id="format"></select>
+    </label>
+  </div>
+
+  <button type="button" class="primary" id="lay" data-t="lay"></button>
+
+  <div class="row">
+    <button type="button" id="png" data-t="png"></button>
+    <button type="button" id="svg" data-t="svg"></button>
+    <button type="button" id="link" data-t="link"></button>
+  </div>
+
+  <footer>
+    <small data-t="paint"></small>
+    <button type="button" class="lang" id="lang"></button>
+  </footer>
+</form>
+<script type="module" src="src/ui/main.js"></script>
+</body>
+</html>
